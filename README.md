@@ -185,7 +185,3 @@ flutter test
 - `/finishSignIn` 경로는 `hosting/index.html`로 rewrite 됩니다.
 - Functions 런타임은 `nodejs22`입니다.
 - iOS와 Android 모두 Firebase 설정 파일이 저장소에 포함되어 있습니다.
-
-## Verification Status
-
-이 README는 `2026-05-16` 기준 현재 코드 구조를 읽고 갱신했습니다 (인앱결제 UX 구현 반영). 명령 실행 결과는 작업 시점의 실제 `flutter analyze`와 `flutter test` 결과를 따르며, README 안에는 별도의 통과 보장을 적어두지 않았습니다.
