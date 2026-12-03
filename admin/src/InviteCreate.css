@@ -1,0 +1,148 @@
+.invite-create {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 560px;
+  width: 100%;
+}
+
+.invite-create-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.invite-create-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.invite-create-meta-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.invite-create-meta-label {
+  flex-shrink: 0;
+  width: 76px;
+  color: var(--muted);
+}
+
+.invite-create-meta-value {
+  color: var(--text);
+  word-break: break-all;
+}
+
+.invite-create-expiry {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.invite-create-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.invite-create-tab {
+  padding: 7px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.invite-create-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.invite-create-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.invite-create-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.invite-create-error {
+  margin: 0;
+  color: var(--error);
+  font-size: 14px;
+}
+
+.invite-create-result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  width: 100%;
+}
+
+.invite-create-code-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.invite-create-code {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text);
+}
+
+.invite-create-template-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.invite-create-template {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.invite-create-copy {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.invite-create-copy:hover {
+  background: var(--bg);
+}

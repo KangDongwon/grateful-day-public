@@ -1,0 +1,42 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(512 480) rotate(90) scale(250)">
+      <stop stop-color="#F6E4B8" stop-opacity="0.46"/>
+      <stop offset="0.58" stop-color="#F6E4B8" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#F6E4B8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="512" cy="480" r="250" fill="url(#glow)"/>
+  <line x1="306" y1="862" x2="718" y2="862" stroke="#D9BF95" stroke-width="30" stroke-linecap="round"/>
+  <path d="M512 830V346" stroke="#8A6547" stroke-width="52" stroke-linecap="round"/>
+  <path d="M512 514L308 452" stroke="#8A6547" stroke-width="34" stroke-linecap="round"/>
+  <path d="M512 474L716 402" stroke="#8A6547" stroke-width="34" stroke-linecap="round"/>
+  <path d="M512 430L390 286" stroke="#8A6547" stroke-width="28" stroke-linecap="round"/>
+  <path d="M512 390L624 266" stroke="#8A6547" stroke-width="28" stroke-linecap="round"/>
+
+  <circle cx="512" cy="278" r="144" fill="#5F8F49"/>
+  <circle cx="328" cy="356" r="144" fill="#5F8F49"/>
+  <circle cx="696" cy="324" r="144" fill="#5F8F49"/>
+  <circle cx="236" cy="480" r="144" fill="#5F8F49"/>
+  <circle cx="512" cy="450" r="144" fill="#5F8F49"/>
+  <circle cx="788" cy="438" r="144" fill="#5F8F49"/>
+  <circle cx="388" cy="578" r="144" fill="#5F8F49"/>
+  <circle cx="636" cy="578" r="144" fill="#5F8F49"/>
+
+  <circle cx="450" cy="232" r="96" fill="#7CAF5B"/>
+  <circle cx="590" cy="230" r="96" fill="#7CAF5B"/>
+  <circle cx="284" cy="436" r="96" fill="#7CAF5B"/>
+  <circle cx="728" cy="398" r="96" fill="#7CAF5B"/>
+  <circle cx="512" cy="602" r="92" fill="#7CAF5B"/>
+
+  <circle cx="420" cy="386" r="70" fill="#3F6E35"/>
+  <circle cx="614" cy="372" r="70" fill="#3F6E35"/>
+  <circle cx="494" cy="500" r="70" fill="#3F6E35"/>
+  <circle cx="540" cy="194" r="70" fill="#3F6E35"/>
+
+  <circle cx="336" cy="340" r="36" fill="#E8875B"/>
+  <circle cx="512" cy="414" r="36" fill="#E8875B"/>
+  <circle cx="720" cy="500" r="36" fill="#E8875B"/>
+  <circle cx="310" cy="594" r="36" fill="#E8875B"/>
+  <circle cx="664" cy="592" r="36" fill="#E8875B"/>
+</svg>

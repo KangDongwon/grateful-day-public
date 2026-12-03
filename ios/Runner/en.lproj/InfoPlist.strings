@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "GratefulDay";
+"CFBundleName" = "GratefulDay";
+"NSCameraUsageDescription" = "Camera access is required to take photos.";
+"NSPhotoLibraryUsageDescription" = "Photo library access is required to select photos.";

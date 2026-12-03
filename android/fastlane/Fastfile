@@ -1,0 +1,55 @@
+# Android Play Console Internal Testing 업로드 lane.
+#
+# 흐름:
+#   1. Play Console 상 internal track 최신 versionCode + 1 계산
+#   2. `flutter build appbundle --release --build-number=N` 로 AAB 빌드
+#   3. `upload_to_play_store(track: 'internal')` 로 업로드
+#
+# 실행: `bundle exec fastlane android beta`
+# (프로젝트 root 에서 `bundle install` 로 fastlane 준비 필요.)
+
+default_platform(:android)
+
+FLUTTER_ROOT = File.expand_path("../..", __dir__)
+AAB_PATH = File.join(FLUTTER_ROOT, "build", "app", "outputs", "bundle", "release", "app-release.aab")
+
+platform :android do
+  desc "Build and upload to Play Store internal testing track"
+  lane :beta do
+    latest = google_play_track_version_codes(
+      package_name: "com.dongwon.gratefulday",
+      track: "internal",
+      json_key: ENV.fetch("PLAY_STORE_JSON_KEY_PATH"),
+    )
+    next_build_number = (latest.max || 0) + 1
+
+    UI.message("Next build number: #{next_build_number}")
+
+    File.delete(AAB_PATH) if File.exist?(AAB_PATH)
+
+    Dir.chdir(FLUTTER_ROOT) do
+      sh(
+        "flutter",
+        "build",
+        "appbundle",
+        "--release",
+        "--build-number=#{next_build_number}",
+      )
+    end
+
+    UI.user_error!("AAB not found at #{AAB_PATH}") unless File.exist?(AAB_PATH)
+
+    upload_to_play_store(
+      package_name: "com.dongwon.gratefulday",
+      track: "internal",
+      aab: AAB_PATH,
+      json_key: ENV.fetch("PLAY_STORE_JSON_KEY_PATH"),
+      skip_upload_apk: true,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      release_status: "draft",
+    )
+  end
+end

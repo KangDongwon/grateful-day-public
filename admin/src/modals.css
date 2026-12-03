@@ -1,0 +1,432 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 50, 80, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 100;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  max-height: 80vh;
+  overflow: auto;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+/* Large variant: bigger default size, user can drag the bottom-right corner
+   to resize further (browser-native handle). */
+.modal-card-large {
+  width: 720px;
+  height: 70vh;
+  max-width: 95vw;
+  max-height: 95vh;
+  min-width: 360px;
+  min-height: 360px;
+  resize: both;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-card-large .modal-body {
+  flex: 1;
+  min-height: 0;
+}
+
+.modal-field-grow {
+  flex: 1;
+  min-height: 0;
+}
+
+.modal-field-grow .modal-bio-textarea {
+  flex: 1;
+  min-height: 120px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.modal-close {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-field {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.modal-field-label {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.modal-field-value {
+  color: var(--text);
+  text-align: right;
+  word-break: break-all;
+}
+
+.modal-field-block {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg);
+}
+
+.modal-content-text {
+  margin: 0;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.modal-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-status-item {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.modal-status-item:hover:not(:disabled) {
+  background: var(--bg);
+}
+
+.modal-status-item.current {
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.modal-status-item:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.modal-error {
+  color: var(--error);
+  font-size: 13px;
+  margin: 0;
+}
+
+.modal-link {
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.modal-event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-event {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.modal-event-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.modal-event-status {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.modal-event-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.modal-event-reason {
+  font-size: 12px;
+  color: var(--error);
+  margin-top: 4px;
+}
+
+.modal-journal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-journal-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.modal-journal-table-scroll {
+  max-height: 60vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.modal-journal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.modal-journal-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg, #fff);
+  text-align: left;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-journal-th-date {
+  width: 180px;
+}
+
+.modal-journal-row {
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-journal-row:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.modal-journal-row:last-child {
+  border-bottom: none;
+}
+
+.modal-journal-td-date {
+  padding: 10px 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.modal-journal-td-content {
+  padding: 10px 12px;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.modal-journal-sentinel {
+  padding: 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.modal-detail-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.modal-secondary-button {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.modal-secondary-button:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.modal-journal-date {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.modal-journal-content {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.modal-bio-textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.modal-bio-lang-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.modal-bio-lang-tab {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.modal-bio-lang-tab:hover {
+  background: var(--bg);
+}
+
+.modal-bio-lang-tab.active {
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.modal-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.modal-field-stats {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.modal-field-select {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 14px;
+  background: var(--card);
+  cursor: pointer;
+}
+
+.modal-field-input {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 14px;
+  background: var(--card);
+  color: var(--text);
+  min-width: 160px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* 양 끝 배치 — 위험 액션을 저장 반대편으로 분리. */
+.modal-actions-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.modal-primary-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* primary 와 동일한 외형, 색만 빨강. */
+.modal-danger-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #d63b3b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-danger-btn:hover:not(:disabled) {
+  background: #b82e2e;
+}
+
+.modal-danger-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

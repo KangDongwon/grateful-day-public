@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "default": "gratefulday-a7554"
+  },
+  "targets": {
+    "gratefulday-a7554": {
+      "hosting": {
+        "app": [
+          "gratefulday-a7554"
+        ],
+        "admin": [
+          "gratefulday-admin"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

@@ -1,0 +1,59 @@
+# iOS TestFlight 업로드 lane.
+#
+# 흐름:
+#   1. App Store Connect API Key 로 인증
+#   2. TestFlight 상 최신 build number + 1 을 계산
+#   3. `flutter build ipa --release --export-method app-store --build-number=N`
+#   4. `pilot` 으로 TestFlight 업로드
+#
+# 실행: `bundle exec fastlane ios beta`
+# (프로젝트 root 에서 `bundle install` 로 fastlane 준비 필요.)
+
+default_platform(:ios)
+
+FLUTTER_ROOT = File.expand_path("../..", __dir__)
+IPA_OUTPUT_DIR = File.join(FLUTTER_ROOT, "build", "ios", "ipa")
+
+platform :ios do
+  desc "Build and upload to TestFlight"
+  lane :beta do
+    api_key = app_store_connect_api_key(
+      key_id: ENV.fetch("APP_STORE_CONNECT_API_KEY_ID"),
+      issuer_id: ENV.fetch("APP_STORE_CONNECT_API_ISSUER_ID"),
+      key_filepath: ENV.fetch("APP_STORE_CONNECT_API_KEY_PATH"),
+      duration: 1200,
+      in_house: false,
+    )
+
+    next_build_number = latest_testflight_build_number(
+      api_key: api_key,
+      app_identifier: "com.dongwon.gratefulday",
+    ).to_i + 1
+
+    UI.message("Next build number: #{next_build_number}")
+
+    Dir.glob(File.join(IPA_OUTPUT_DIR, "*.ipa")).each { |f| File.delete(f) }
+
+    Dir.chdir(FLUTTER_ROOT) do
+      sh(
+        "flutter",
+        "build",
+        "ipa",
+        "--release",
+        "--export-method",
+        "app-store",
+        "--build-number=#{next_build_number}",
+      )
+    end
+
+    ipa_path = Dir.glob(File.join(IPA_OUTPUT_DIR, "*.ipa")).first
+    UI.user_error!("IPA not found under #{IPA_OUTPUT_DIR}") if ipa_path.nil?
+
+    upload_to_testflight(
+      api_key: api_key,
+      ipa: ipa_path,
+      skip_waiting_for_build_processing: true,
+      skip_submission: true,
+    )
+  end
+end

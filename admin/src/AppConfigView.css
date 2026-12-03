@@ -1,0 +1,247 @@
+.app-config {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  height: 100%;
+  min-height: 0;
+}
+
+.app-config-list {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-config-list-header {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 13px;
+  color: #666;
+}
+
+.app-config-list-items {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  overflow-y: auto;
+}
+
+.app-config-list-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  color: #222;
+}
+
+.app-config-list-item:hover {
+  background: #f4f4f7;
+}
+
+.app-config-list-item.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.app-config-editor {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-config-editor-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-config-editor-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.app-config-editor-header code {
+  background: #eef0f4;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.app-config-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.app-config-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-config-section h3 {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+}
+
+.app-config-row {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: start;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+/* 라벨 최소폭 140 — 짧은 라벨도 일정 폭 확보, 긴 라벨은 텍스트 길이 따라 확장. */
+.app-config-row.wide-label {
+  grid-template-columns: minmax(140px, max-content) 1fr;
+}
+
+.app-config-row-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  color: #333;
+  padding-top: 6px;
+  max-width: 240px;
+}
+
+.app-config-row-hint {
+  font-size: 11px;
+  color: #888;
+}
+
+.app-config-row-value {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.app-config-input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.app-config-input-narrow {
+  flex: 0 0 200px;
+}
+
+.app-config-row-remove {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 6px;
+  color: #888;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.app-config-row-remove:hover {
+  background: #fdecec;
+  color: #c0392b;
+}
+
+.app-config-add-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.app-config-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.app-config-table th,
+.app-config-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-config-table th {
+  color: #666;
+  font-weight: 600;
+  background: #fafafc;
+}
+
+.app-config-table-num {
+  text-align: right;
+  width: 240px;
+}
+
+.app-config-table code {
+  font-size: 12px;
+}
+
+.app-config-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+}
+
+.app-config-primary {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app-config-primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.app-config-secondary {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.app-config-secondary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.app-config-state {
+  padding: 16px;
+  color: #777;
+  font-size: 14px;
+}
+
+.app-config-state-error {
+  color: #c0392b;
+}
