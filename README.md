@@ -147,14 +147,6 @@ grateful-day-app/
   pubspec.yaml
 ```
 
-## Firebase Project
-
-- Project ID: `gratefulday-a7554`
-- Android config: [android/app/google-services.json](/Users/dongwon/projects/grateful-day/grateful-day-app/android/app/google-services.json)
-- iOS config: [ios/Runner/GoogleService-Info.plist](/Users/dongwon/projects/grateful-day/grateful-day-app/ios/Runner/GoogleService-Info.plist)
-- FlutterFire output: [lib/firebase_options.dart](/Users/dongwon/projects/grateful-day/grateful-day-app/lib/firebase_options.dart)
-- CLI project alias: [.firebaserc](/Users/dongwon/projects/grateful-day/grateful-day-app/.firebaserc)
-
 ## Local Setup
 
 ### Flutter app
